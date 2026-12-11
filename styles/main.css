@@ -1,0 +1,1368 @@
+/* ==========================================================================
+   物候立体 · 二十四节气 3D 沉浸数字特展
+   Main Stage: Pure 2K HD Scene × Living Choreographed Poetry
+   Subpages: Refined Q-Miniature 3D Scene Gallery & Encyclopedia / Poetry Detail Page
+   ========================================================================== */
+
+:root {
+  --tone-primary: #59829c;
+  --tone-secondary: #9ac6db;
+  --tone-accent: #e8d8b0;
+  --tone-glow: rgba(136, 198, 232, 0.34);
+
+  --gold: #dfc798;
+  --gold-soft: rgba(223, 199, 152, 0.62);
+  --gold-line: rgba(223, 199, 152, 0.24);
+  --vermilion: #a82e2a;
+
+  --ink-bright: #f7f4ec;
+  --ink-mid: rgba(247, 244, 236, 0.78);
+  --ink-soft: rgba(247, 244, 236, 0.50);
+
+  --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif CN", "SimSun", Georgia, serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", system-ui, -apple-system, sans-serif;
+  --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --halo-opacity: 0.14;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #05080e;
+  color: var(--ink-bright);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+/* ==========================================================================
+   Full-Bleed 2K WebGL Stage + Rotating Astrolabe Halo + Particles
+   ========================================================================== */
+
+#webglStage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: block;
+}
+
+.astrolabe-halo-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  mix-blend-mode: screen;
+}
+
+.astrolabe-halo-img {
+  width: min(86vmin, 780px);
+  height: min(86vmin, 780px);
+  object-fit: contain;
+  opacity: var(--halo-opacity);
+  filter: saturate(0.88) contrast(1.06);
+  animation: slowCelestialSpin 155s linear infinite;
+  transition: opacity 0.65s var(--ease-cinema), margin 0.25s ease-out;
+  will-change: transform;
+}
+
+@keyframes slowCelestialSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+#particleCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Main Museum Shell — Dedicated Purely to 2K Scene + Living Poetry
+   ========================================================================== */
+
+.museum-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(4, 7, 13, 0.68) 0%, rgba(4, 7, 13, 0.30) 20%, transparent 36%, transparent 64%, rgba(4, 7, 13, 0.36) 80%, rgba(4, 7, 13, 0.74) 100%),
+    linear-gradient(180deg, rgba(4, 7, 13, 0.54) 0%, transparent 18%, transparent 74%, rgba(4, 7, 13, 0.84) 100%);
+}
+
+.museum-shell {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 38px 16px;
+}
+
+.museum-shell button,
+.museum-shell a,
+.museum-shell input,
+.filmstrip-dock,
+.gentle-fx-strip,
+.v-poetry-stage {
+  pointer-events: auto;
+}
+
+/* Pure Cinema Mode */
+body.pure-mode .editorial-stage,
+body.pure-mode .filmstrip-wrap,
+body.pure-mode .edge-nav-btn {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+}
+body.pure-mode .museum-header { opacity: 0.22; }
+body.pure-mode .museum-header:hover { opacity: 1; }
+
+/* ==========================================================================
+   Top Editorial Header
+   ========================================================================== */
+
+.museum-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 14px;
+  transition: opacity 0.55s var(--ease-cinema);
+}
+
+.masthead {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.masthead-mark {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-soft);
+  display: grid;
+  place-items: center;
+}
+
+.masthead-mark::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 10px var(--gold);
+}
+
+.masthead-text {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.masthead-text h1 {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  color: var(--ink-bright);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.72);
+}
+
+.masthead-text span {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--gold-soft);
+  border-left: 1px solid var(--gold-line);
+  padding-left: 10px;
+}
+
+.season-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.season-link {
+  position: relative;
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--font-serif);
+  font-size: 14px;
+  letter-spacing: 0.22em;
+  padding: 6px 2px 8px;
+  cursor: pointer;
+  transition: color 0.35s ease;
+}
+
+.season-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--tone-accent), transparent);
+  transform: translateX(-50%);
+  transition: width 0.45s var(--ease-cinema);
+}
+
+.season-link:hover { color: var(--ink-bright); }
+.season-link.active { color: var(--tone-accent); text-shadow: 0 0 14px var(--tone-glow); }
+.season-link.active::after { width: 120%; }
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.hairline-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-mid);
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color 0.28s ease, border-color 0.28s ease, background 0.28s ease;
+}
+
+.hairline-btn:hover {
+  color: var(--ink-bright);
+  border-color: var(--gold-line);
+  background: rgba(10, 14, 22, 0.42);
+}
+
+.hairline-btn.highlight {
+  color: var(--gold);
+  border-color: rgba(223, 199, 152, 0.42);
+  background: rgba(223, 199, 152, 0.10);
+}
+
+.hairline-btn.highlight:hover {
+  border-color: var(--gold);
+  background: rgba(223, 199, 152, 0.20);
+}
+
+.hairline-btn.active {
+  color: var(--gold);
+  border-color: rgba(223, 199, 152, 0.56);
+  background: rgba(14, 20, 30, 0.56);
+}
+
+.hairline-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.hairline-btn.icon-btn {
+  width: 32px;
+  padding: 0;
+  justify-content: center;
+}
+
+.header-divider {
+  width: 1px;
+  height: 14px;
+  background: var(--gold-line);
+  margin: 0 2px;
+}
+
+/* ==========================================================================
+   Main Stage: Left Calligraphy Title + Right Living Choreographed Poetry
+   ========================================================================== */
+
+.editorial-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 34px;
+  transition: opacity 0.55s var(--ease-cinema), transform 0.55s var(--ease-cinema);
+}
+
+.editorial-left {
+  width: min(290px, 26vw);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.term-coordinate {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.92);
+}
+
+.coord-line {
+  width: 22px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.calligraphy-lockup {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.vertical-calligraphy {
+  writing-mode: vertical-rl;
+  font-family: var(--font-serif);
+  font-size: clamp(58px, 6.4vw, 86px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  color: var(--ink-bright);
+  text-shadow:
+    0 12px 42px rgba(0, 0, 0, 0.78),
+    0 0 36px var(--tone-glow);
+}
+
+.calligraphy-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.vermilion-chop {
+  writing-mode: vertical-rl;
+  padding: 6px 5px;
+  border-radius: 3px;
+  background: linear-gradient(160deg, #bc3530, #8a1d1a);
+  border: 1px solid rgba(255, 224, 204, 0.38);
+  color: #fff3eb;
+  font-family: var(--font-serif);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  box-shadow: 0 6px 20px rgba(138, 29, 26, 0.45);
+}
+
+.aside-hairline {
+  width: 1px;
+  height: 52px;
+  background: linear-gradient(180deg, var(--gold-soft), transparent);
+}
+
+.vertical-pinyin {
+  writing-mode: vertical-rl;
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+}
+
+.scene-whisper {
+  max-width: 236px;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  line-height: 1.85;
+  letter-spacing: 0.08em;
+  color: rgba(247, 244, 236, 0.84);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.94);
+}
+
+.left-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.detail-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(223, 199, 152, 0.48);
+  background: rgba(10, 15, 24, 0.54);
+  color: var(--gold);
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition: all 0.32s var(--ease-cinema);
+}
+
+.detail-cta-btn:hover {
+  background: rgba(223, 199, 152, 0.18);
+  border-color: var(--gold);
+  transform: translateX(3px);
+}
+
+.sub-cta-link {
+  border: 1px solid rgba(223, 199, 152, 0.24);
+  border-radius: 999px;
+  padding: 6px 13px;
+  background: rgba(8, 12, 20, 0.44);
+  color: var(--ink-bright);
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.sub-cta-link:hover {
+  color: var(--gold);
+  border-color: rgba(223, 199, 152, 0.56);
+  background: rgba(223, 199, 152, 0.14);
+}
+
+.cinema-reveal {
+  transition: opacity 0.48s var(--ease-cinema), transform 0.58s var(--ease-cinema), filter 0.48s ease;
+}
+
+.editorial-stage.fading .cinema-reveal {
+  opacity: 0;
+  transform: translateY(8px);
+  filter: blur(3px);
+}
+
+/* ==========================================================================
+   UNIFIED VERTICAL CALLIGRAPHY POETRY STAGE (整体端庄竖排 · 列首依景柔和错落)
+   ========================================================================== */
+
+.v-poetry-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  padding: 16px 10px 14px 20px;
+  transform: translate3d(var(--scene-px, 0px), var(--scene-py, 0px), 0);
+  will-change: transform;
+}
+
+/* Seamless feathered ink-mist scrim behind poetry (zero visible hard edge!) */
+.v-poetry-stage::before {
+  content: "";
+  position: absolute;
+  inset: -26px -22px -26px -44px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(ellipse 84% 84% at 62% 50%, rgba(4, 7, 13, 0.64) 0%, rgba(4, 7, 13, 0.28) 58%, transparent 100%);
+  filter: blur(14px);
+  pointer-events: none;
+}
+
+.poetry-float-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.poetry-motion-tag {
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+  white-space: nowrap;
+}
+
+.replay-poetry-btn {
+  border: 1px solid rgba(223, 199, 152, 0.30);
+  background: rgba(8, 12, 20, 0.50);
+  color: var(--gold-soft);
+  font-family: var(--font-serif);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  transition: all 0.28s ease;
+}
+
+.replay-poetry-btn:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: rgba(223, 199, 152, 0.18);
+}
+
+/* Classical Right-to-Left Grand Monumental Vertical Columns (每句高低起伏 · 错落大气) */
+.v-poetry-cols {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: clamp(22px, 2.2vw, 32px);
+  padding: 6px 8px 86px;
+}
+
+.v-poetry-cols.is-long-verse {
+  padding-bottom: 66px;
+}
+
+.v-poem-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: calc(clamp(23px, 2.25vw, 30px) * var(--col-scale, 1));
+  transform: translateY(calc(var(--col-y, 0px) * var(--step-ratio, 1)));
+  transition: transform 0.8s var(--ease-cinema), font-size 0.65s var(--ease-cinema);
+}
+
+.v-poetry-cols.is-long-verse .v-poem-col {
+  gap: 6px;
+  font-size: calc(clamp(20px, 1.95vw, 26px) * var(--col-scale, 1));
+}
+
+/* Whisper-fine antique-gold vertical column rule flowing gracefully along each staggered line */
+.v-poem-col::before {
+  content: "";
+  position: absolute;
+  right: calc(clamp(22px, 2.2vw, 32px) * -0.5);
+  top: -8px;
+  bottom: -8px;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(223, 199, 152, 0.24) 22%, rgba(223, 199, 152, 0.24) 78%, transparent);
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform 0.9s var(--ease-cinema) calc(var(--col-idx, 0) * 110ms);
+}
+
+.v-poetry-stage.settled .v-poem-col::before {
+  transform: scaleY(1);
+}
+
+.v-poem-col:first-child::before {
+  display: none;
+}
+
+.v-glyph {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: calc(1em * var(--g-scale, 1));
+  font-weight: 500;
+  line-height: 1.1;
+  color: rgba(248, 245, 238, 0.93);
+  text-shadow:
+    0 3px 14px rgba(0, 0, 0, 0.96),
+    0 0 26px rgba(0, 0, 0, 0.72),
+    0 0 22px var(--tone-glow);
+  cursor: default;
+  transition: transform 0.28s ease, color 0.28s ease, text-shadow 0.28s ease, font-size 0.55s var(--ease-cinema), opacity 0.24s ease;
+  will-change: transform, opacity, filter;
+}
+
+.v-poem-col.is-uniform .v-glyph:not(.is-punct) {
+  font-size: 1em;
+}
+
+/* Poetic focal character ("诗眼") — stately scale & luminous warm champagne-gold ink */
+.v-glyph.is-focus {
+  color: #fcf4df;
+  text-shadow:
+    0 3px 14px rgba(0, 0, 0, 0.96),
+    0 0 24px rgba(223, 199, 152, 0.46),
+    0 0 30px var(--tone-glow);
+}
+
+/* Classical woodblock punctuation tucked gracefully to lower-right of glyph */
+.v-glyph.is-punct {
+  font-size: 0.66em;
+  color: var(--gold);
+  margin-top: -6px;
+  margin-bottom: -4px;
+  align-self: flex-end;
+  margin-right: -4px;
+}
+
+.v-poetry-stage.settled .v-glyph:hover {
+  color: var(--gold);
+  text-shadow: 0 0 20px var(--gold), 0 3px 16px rgba(0, 0, 0, 0.95);
+  transform: translateY(-2px) scale(1.1);
+}
+
+.v-poetry-stage.dispersing .v-glyph {
+  opacity: 0;
+  filter: blur(3px);
+}
+
+.v-poetry-footer {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(223, 199, 152, 0.28);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.6s var(--ease-cinema), transform 0.6s var(--ease-cinema);
+}
+
+.v-poetry-stage.settled .v-poetry-footer {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.poetry-foot-title {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+}
+
+.poetry-foot-author {
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  letter-spacing: 0.14em;
+  color: var(--ink-mid);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+}
+
+.poetry-foot-seal {
+  padding: 3px 6px;
+  border-radius: 3px;
+  background: linear-gradient(160deg, #bc3530, #8a1d1a);
+  border: 1px solid rgba(255, 224, 204, 0.42);
+  font-family: var(--font-serif);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #fff2ea;
+  box-shadow: 0 4px 12px rgba(138, 29, 26, 0.45);
+}
+
+/* Edge Prev/Next Chevrons */
+.edge-nav-btn {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 12;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(223, 199, 152, 0.22);
+  background: rgba(8, 12, 20, 0.30);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all 0.35s var(--ease-cinema);
+}
+
+.edge-nav-btn:hover {
+  border-color: rgba(223, 199, 152, 0.62);
+  background: rgba(12, 18, 28, 0.6);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.edge-nav-btn.prev { left: 14px; }
+.edge-nav-btn.next { right: 14px; }
+
+/* ==========================================================================
+   Bottom Floating 24-Term Cinematic Filmstrip Dock + Gentle FX Bar
+   ========================================================================== */
+
+.filmstrip-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 0.55s var(--ease-cinema), transform 0.55s var(--ease-cinema);
+}
+
+.dock-toolbar {
+  width: 100%;
+  max-width: 1320px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 0 18px;
+}
+
+.tour-hairline {
+  flex: 1;
+  max-width: 520px;
+  height: 1.5px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.tour-hairline.active { opacity: 1; }
+.tour-hairline-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--tone-accent));
+}
+
+.gentle-fx-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.gentle-fx-label {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--gold-soft);
+  margin-right: 4px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+.fx-chip {
+  border: 1px solid rgba(223, 199, 152, 0.2);
+  background: rgba(6, 10, 18, 0.45);
+  color: rgba(247, 244, 236, 0.72);
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  padding: 2px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all 0.28s var(--ease-cinema);
+}
+
+.fx-chip:hover { color: var(--ink-bright); border-color: rgba(223, 199, 152, 0.5); }
+.fx-chip.active { color: var(--gold); border-color: var(--gold); background: rgba(223, 199, 152, 0.16); }
+
+.filmstrip-dock {
+  width: 100%;
+  max-width: 1320px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px 18px 2px;
+  scrollbar-width: none;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+}
+
+.filmstrip-dock::-webkit-scrollbar { display: none; }
+
+.film-card {
+  flex: 0 0 auto;
+  width: 74px;
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transform-origin: center bottom;
+  transition: transform 0.38s var(--ease-cinema), width 0.38s var(--ease-cinema), opacity 0.3s ease;
+  opacity: 0.7;
+}
+
+.film-card:hover { opacity: 1; transform: translateY(-5px); }
+.film-card.active { width: 102px; opacity: 1; transform: translateY(-7px); }
+
+.film-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #080c14;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.film-card.active .film-thumb {
+  border-color: var(--gold);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.72), 0 0 16px var(--tone-glow);
+}
+
+.film-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.film-name {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--ink-mid);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+.film-card.active .film-name { color: var(--gold); font-weight: 600; }
+
+/* ==========================================================================
+   SUBPAGE 1: Dedicated Q-Miniature 3D Scene Gallery (#miniatureModal)
+   ========================================================================== */
+
+.mini-header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.light-preset-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-line);
+  background: rgba(8, 12, 20, 0.5);
+  margin-right: 4px;
+}
+
+.mini-subpage-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+}
+
+.mini-stage-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: radial-gradient(circle at 50% 46%, rgba(223, 199, 152, 0.10), transparent 64%);
+}
+
+.mini-3d-canvas {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  cursor: grab;
+}
+
+.mini-3d-canvas:active { cursor: grabbing; }
+
+.three-canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.mini-stage-caption {
+  padding: 14px 28px 20px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid rgba(223, 199, 152, 0.14);
+}
+
+.mini-stage-caption strong {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+}
+
+.mini-stage-caption span {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  letter-spacing: 0.08em;
+}
+
+.mini-selector-rail {
+  border-left: 1px solid var(--gold-line);
+  background: rgba(6, 10, 18, 0.56);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.mini-rail-head {
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(223, 199, 152, 0.14);
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: var(--gold-soft);
+}
+
+.mini-term-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 12px 20px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  align-content: start;
+}
+
+.mini-term-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(223, 199, 152, 0.14);
+  background: rgba(14, 20, 30, 0.5);
+  color: var(--ink-mid);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.25s ease;
+}
+
+.mini-term-btn:hover {
+  border-color: rgba(223, 199, 152, 0.45);
+  color: var(--ink-bright);
+  background: rgba(223, 199, 152, 0.1);
+}
+
+.mini-term-btn.active {
+  border-color: var(--gold);
+  background: rgba(223, 199, 152, 0.18);
+  color: var(--gold);
+}
+
+.mini-term-btn strong {
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+}
+
+.mini-term-btn span {
+  font-size: 10.5px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   SUBPAGE 2: Full-Screen Scrollable Detail Page (百科与诗词详情页)
+   ========================================================================== */
+
+.pod-mini-btn {
+  border: 1px solid rgba(223, 199, 152, 0.28);
+  background: rgba(223, 199, 152, 0.08);
+  color: var(--ink-bright);
+  font-family: var(--font-serif);
+  font-size: 11px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.pod-mini-btn:hover,
+.pod-mini-btn.active {
+  border-color: var(--gold);
+  background: rgba(223, 199, 152, 0.22);
+  color: var(--gold);
+}
+
+.detail-page {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  display: flex;
+  flex-direction: column;
+  background:
+    linear-gradient(180deg, rgba(6, 9, 15, 0.86), rgba(4, 7, 13, 0.94)),
+    url("../assets/ui/xuan-cloud-bg.jpg") center / cover no-repeat;
+  backdrop-filter: blur(26px);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(18px);
+  transition: opacity 0.45s var(--ease-cinema), transform 0.52s var(--ease-cinema);
+}
+
+.detail-page.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.detail-topbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 16px 36px;
+  border-bottom: 1px solid var(--gold-line);
+  background: rgba(6, 9, 15, 0.72);
+  backdrop-filter: blur(18px);
+}
+
+.detail-crumb {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-align: center;
+}
+
+.detail-top-nav { display: flex; justify-content: flex-end; gap: 8px; }
+.detail-scroll { flex: 1; overflow-y: auto; padding: 34px 36px 64px; user-select: text; }
+
+.detail-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.detail-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 32px;
+  align-items: stretch;
+}
+
+.detail-3d-stage {
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  border: 1px solid var(--gold-line);
+  background: radial-gradient(circle at 50% 48%, rgba(223, 199, 152, 0.10), rgba(6, 10, 18, 0.76) 72%);
+  overflow: hidden;
+  min-height: 460px;
+}
+
+.detail-stage-badge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(223, 199, 152, 0.14);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--gold-soft);
+}
+
+.detail-stage-btns { display: flex; gap: 6px; }
+.detail-3d-canvas { flex: 1; width: 100%; min-height: 360px; cursor: grab; }
+.detail-3d-canvas:active { cursor: grabbing; }
+
+.detail-3d-foot {
+  padding: 10px 16px;
+  border-top: 1px solid rgba(223, 199, 152, 0.14);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.detail-intro { display: flex; flex-direction: column; gap: 18px; }
+.detail-intro-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.detail-eyebrow { font-size: 12px; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 6px; }
+.detail-title { font-family: var(--font-serif); font-size: clamp(38px, 4.4vw, 54px); font-weight: 500; letter-spacing: 0.2em; line-height: 1.1; }
+.detail-subtitle { margin-top: 6px; font-size: 12.5px; letter-spacing: 0.22em; color: var(--ink-soft); }
+
+.detail-hd-card { border-radius: 12px; overflow: hidden; border: 1px solid var(--gold-line); background: #06090f; }
+.detail-hd-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.detail-hd-bar { display: flex; align-items: center; justify-content: space-between; padding: 9px 14px; font-size: 12px; color: var(--ink-soft); background: rgba(8, 12, 20, 0.85); }
+.detail-dl-link { color: var(--gold); text-decoration: none; font-family: var(--font-serif); letter-spacing: 0.1em; }
+.detail-dl-link:hover { text-decoration: underline; }
+.detail-overview { font-family: var(--font-serif); font-size: 15.5px; line-height: 1.9; letter-spacing: 0.06em; color: rgba(247, 244, 236, 0.9); }
+
+.detail-astronomy-box {
+  padding: 14px 18px;
+  border-radius: 10px;
+  border-left: 2px solid var(--gold);
+  background: rgba(223, 199, 152, 0.06);
+}
+.detail-box-label { display: block; font-size: 11px; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 5px; }
+.detail-astronomy-box p { font-size: 13.5px; line-height: 1.7; color: var(--ink-mid); }
+
+.detail-section { display: flex; flex-direction: column; gap: 20px; }
+.detail-section-head { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--gold-line); }
+.detail-section-head h3 { font-family: var(--font-serif); font-size: 22px; font-weight: 500; letter-spacing: 0.2em; }
+.detail-section-head span { font-size: 11px; letter-spacing: 0.22em; color: var(--gold-soft); }
+
+.detail-pentads-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.detail-pentad-card {
+  padding: 20px 22px;
+  border-radius: 12px;
+  border: 1px solid rgba(223, 199, 152, 0.18);
+  background: rgba(12, 16, 26, 0.56);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.detail-pentad-tag { font-size: 11.5px; letter-spacing: 0.2em; color: var(--gold); }
+.detail-pentad-title { font-family: var(--font-serif); font-size: 19px; letter-spacing: 0.14em; }
+.detail-pentad-desc { font-size: 13.5px; line-height: 1.8; color: var(--ink-mid); }
+
+.detail-knowledge-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; }
+.knowledge-side-col { display: flex; flex-direction: column; gap: 20px; }
+.knowledge-panel {
+  padding: 22px 24px;
+  border-radius: 12px;
+  border: 1px solid rgba(223, 199, 152, 0.18);
+  background: rgba(12, 16, 26, 0.56);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.knowledge-panel h4 { font-family: var(--font-serif); font-size: 16px; font-weight: 500; letter-spacing: 0.18em; color: var(--gold); }
+.customs-list { display: flex; flex-direction: column; gap: 14px; }
+.custom-item { padding-left: 14px; border-left: 1.5px solid var(--gold-line); }
+.custom-item strong { display: block; font-family: var(--font-serif); font-size: 15px; font-weight: 500; letter-spacing: 0.12em; margin-bottom: 4px; }
+.custom-item p, .wellness-text { font-size: 13.5px; line-height: 1.8; color: var(--ink-mid); }
+
+.proverbs-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.proverbs-list li {
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  letter-spacing: 0.08em;
+  line-height: 1.7;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(223, 199, 152, 0.06);
+}
+
+.detail-poems-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.poem-anthology-card {
+  padding: 28px 30px;
+  border-radius: 14px;
+  border: 1px solid rgba(223, 199, 152, 0.24);
+  background: linear-gradient(165deg, rgba(16, 22, 34, 0.72), rgba(8, 12, 20, 0.82));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.poem-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(223, 199, 152, 0.16); }
+.poem-card-head h4 { font-family: var(--font-serif); font-size: 20px; font-weight: 500; letter-spacing: 0.16em; color: var(--gold); }
+.poem-card-head span { font-family: var(--font-serif); font-size: 13px; letter-spacing: 0.12em; color: var(--ink-soft); }
+.poem-verses { font-family: var(--font-serif); font-size: 17px; line-height: 2.05; letter-spacing: 0.14em; color: var(--ink-bright); }
+.poem-appreciation { padding-top: 12px; border-top: 1px dashed rgba(223, 199, 152, 0.16); font-size: 13px; line-height: 1.8; color: var(--ink-mid); }
+
+.detail-foot-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-top: 16px; border-top: 1px solid var(--gold-line); }
+.foot-nav-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(223, 199, 152, 0.2);
+  background: rgba(10, 14, 22, 0.6);
+  color: var(--ink-bright);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.3s ease, transform 0.35s var(--ease-cinema), background 0.3s ease;
+}
+.foot-nav-card.next { justify-content: flex-end; text-align: right; }
+.foot-nav-card:hover { border-color: var(--gold); background: rgba(223, 199, 152, 0.1); transform: translateY(-3px); }
+.foot-nav-card img { width: 112px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 7px; }
+.foot-nav-card span { display: block; font-size: 11px; letter-spacing: 0.18em; color: var(--gold-soft); margin-bottom: 4px; }
+.foot-nav-card strong { font-family: var(--font-serif); font-size: 20px; font-weight: 500; letter-spacing: 0.16em; }
+
+/* ==========================================================================
+   Gallery Modal, Celestial Wheel Modal & Studio Drawer
+   ========================================================================== */
+
+.overlay-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background:
+    linear-gradient(180deg, rgba(6, 9, 15, 0.80), rgba(4, 7, 12, 0.90)),
+    url("../assets/ui/xuan-cloud-bg.jpg") center / cover no-repeat;
+  backdrop-filter: blur(22px);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.012);
+  transition: opacity 0.45s var(--ease-cinema), transform 0.5s var(--ease-cinema);
+}
+
+.overlay-modal.open { opacity: 1; pointer-events: auto; transform: scale(1); }
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 20px 36px 16px;
+  border-bottom: 1px solid var(--gold-line);
+}
+
+.modal-title { display: flex; align-items: baseline; gap: 14px; }
+.modal-title h3 { font-family: var(--font-serif); font-size: 21px; font-weight: 500; letter-spacing: 0.2em; }
+.modal-title span { font-size: 11px; letter-spacing: 0.2em; color: var(--gold-soft); }
+.gallery-filters { display: flex; align-items: center; gap: 6px; }
+.gallery-scroll { flex: 1; overflow-y: auto; padding: 26px 38px 44px; }
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(276px, 1fr)); gap: 22px; }
+
+.gallery-card {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(8, 12, 20, 0.65);
+  border: 1px solid rgba(223, 199, 152, 0.16);
+  cursor: pointer;
+  transition: transform 0.42s var(--ease-cinema), border-color 0.35s ease, box-shadow 0.42s var(--ease-cinema);
+}
+.gallery-card:hover { transform: translateY(-5px); border-color: rgba(223, 199, 152, 0.55); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.65); }
+.gallery-card.current { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 16px 36px var(--tone-glow); }
+.gallery-thumb-wrap { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #06090f; }
+.gallery-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s var(--ease-cinema); }
+.gallery-card:hover .gallery-thumb-wrap img { transform: scale(1.06); }
+.gallery-dl-btn {
+  position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border-radius: 50%;
+  border: 1px solid rgba(223, 199, 152, 0.4); background: rgba(6, 10, 18, 0.74); color: var(--gold);
+  display: grid; place-items: center; opacity: 0; transition: opacity 0.25s ease; text-decoration: none;
+}
+.gallery-card:hover .gallery-dl-btn { opacity: 1; }
+.gallery-card-body { padding: 13px 16px 15px; display: flex; flex-direction: column; gap: 5px; }
+.gallery-card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.gallery-card-name { font-family: var(--font-serif); font-size: 18px; font-weight: 500; letter-spacing: 0.16em; }
+.gallery-card-deg { font-size: 11px; letter-spacing: 0.12em; color: var(--gold-soft); }
+.gallery-card-poem { font-family: var(--font-serif); font-size: 12.5px; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.wheel-stage { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.wheel-bg-halo {
+  position: absolute; width: min(82vmin, 720px); height: min(82vmin, 720px); object-fit: contain;
+  mix-blend-mode: screen; opacity: 0.20; pointer-events: none; animation: slowCelestialSpin 180s linear infinite reverse;
+}
+#wheelCanvas { position: relative; z-index: 2; width: 100%; height: 100%; display: block; cursor: grab; }
+.wheel-center-card {
+  position: absolute; left: 36px; bottom: 26px; z-index: 4; pointer-events: none;
+  display: flex; align-items: center; gap: 14px; padding: 10px 18px 10px 10px; border-radius: 12px;
+  background: rgba(8, 12, 20, 0.8); border: 1px solid var(--gold-line); backdrop-filter: blur(16px);
+}
+.wheel-center-card img { width: 148px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 7px; }
+.wheel-card-meta { display: flex; flex-direction: column; gap: 4px; }
+.wheel-center-card h4 { font-family: var(--font-serif); font-size: 19px; font-weight: 500; letter-spacing: 0.16em; }
+.wheel-center-card p { font-size: 12px; color: var(--gold-soft); }
+.wheel-hint {
+  position: absolute; right: 36px; bottom: 30px; z-index: 4; padding: 7px 16px; border-radius: 999px;
+  background: rgba(8, 12, 20, 0.65); border: 1px solid var(--gold-line); font-size: 12px; color: var(--ink-mid); letter-spacing: 0.1em;
+}
+
+.studio-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(390px, 92vw); z-index: 70;
+  background: linear-gradient(180deg, rgba(8, 12, 20, 0.92), rgba(5, 8, 14, 0.96)), url("../assets/ui/xuan-cloud-bg.jpg") center / cover no-repeat;
+  border-left: 1px solid var(--gold-line); backdrop-filter: blur(26px);
+  display: flex; flex-direction: column; padding: 26px 26px 24px; gap: 18px;
+  transform: translateX(100%); transition: transform 0.48s var(--ease-cinema); box-shadow: -24px 0 60px rgba(0, 0, 0, 0.65); overflow-y: auto;
+}
+.studio-drawer.open { transform: translateX(0); }
+.studio-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--gold-line); }
+.studio-head h3 { font-family: var(--font-serif); font-size: 18px; font-weight: 500; letter-spacing: 0.2em; color: var(--gold); }
+.studio-preview { width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; border: 1px solid var(--gold-line); }
+.studio-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.studio-section { display: flex; flex-direction: column; gap: 10px; }
+.studio-label { font-size: 11px; letter-spacing: 0.2em; color: var(--gold-soft); }
+.studio-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.studio-action-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 38px; padding: 0 12px;
+  border-radius: 8px; border: 1px solid var(--gold-line); background: rgba(223, 199, 152, 0.08);
+  color: var(--ink-bright); font-family: var(--font-serif); font-size: 13px; letter-spacing: 0.1em; text-decoration: none; cursor: pointer;
+}
+.studio-action-btn:hover { background: rgba(223, 199, 152, 0.18); border-color: var(--gold); }
+.studio-action-btn.primary { background: rgba(223, 199, 152, 0.2); border-color: rgba(223, 199, 152, 0.55); color: var(--gold); }
+.prompt-box { padding: 12px; border-radius: 8px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.09); font-size: 12px; line-height: 1.65; color: var(--ink-mid); user-select: text; }
+.slider-control { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--ink-mid); }
+.slider-control input[type="range"] { width: 150px; accent-color: var(--gold); cursor: pointer; }
+
+.museum-toast {
+  position: fixed; top: 74px; left: 50%; transform: translateX(-50%) translateY(-8px); z-index: 90;
+  padding: 7px 18px; border-radius: 999px; background: rgba(8, 12, 20, 0.82); border: 1px solid rgba(223, 199, 152, 0.42);
+  color: var(--gold); font-family: var(--font-serif); font-size: 12.5px; letter-spacing: 0.16em; backdrop-filter: blur(12px);
+  opacity: 0; pointer-events: none; transition: opacity 0.3s ease, transform 0.35s var(--ease-cinema);
+}
+.museum-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-height: 820px) {
+  :root { --step-ratio: 0.72; }
+  .v-poetry-cols { padding-bottom: 62px; }
+  .v-poetry-cols.is-long-verse { padding-bottom: 48px; }
+}
+
+@media (max-width: 1080px) {
+  .museum-shell { padding: 16px 20px 14px; }
+  .season-ribbon, .masthead-text span, .edge-nav-btn { display: none; }
+  .editorial-stage { padding: 0 8px; }
+  .v-poetry-cols { gap: 15px; }
+  .v-poem-col { font-size: calc(17px * var(--col-scale, 1)); }
+  .mini-subpage-body { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) 210px; }
+  .mini-selector-rail { border-left: none; border-top: 1px solid var(--gold-line); }
+  .mini-term-list { grid-template-columns: repeat(4, 1fr); }
+  .detail-hero, .detail-knowledge-grid, .detail-poems-grid, .detail-pentads-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
+  .wheel-hint { display: none; }
+  .wheel-center-card {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 20px;
+    max-width: calc(100% - 32px);
+  }
+}
+
+@media (max-width: 720px) {
+  .hairline-btn .btn-txt, .scene-whisper, .gentle-fx-label { display: none; }
+  .vertical-calligraphy { font-size: 46px; }
+  .v-poetry-cols { gap: 11px; }
+  .v-poem-col { font-size: calc(15px * var(--col-scale, 1)); }
+  .poetry-motion-tag { display: none; }
+  .dock-toolbar { justify-content: center; }
+  .tour-hairline { display: none; }
+  .mini-term-list { grid-template-columns: repeat(3, 1fr); }
+  .detail-topbar, .detail-scroll { padding-left: 16px; padding-right: 16px; }
+  .detail-foot-nav { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>物候立体 · 二十四节气 3D 沉浸数字特展</title>
+  <link rel="stylesheet" href="styles/main.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./node_modules/three/build/three.module.js",
+        "three/addons/": "./node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Layer 0: Full-Bleed 2K Ultra-HD Real-Time WebGL Gentle Shader Stage -->
+  <canvas id="webglStage" aria-label="二十四节气 2K 超清立体背景画卷"></canvas>
+
+  <!-- Layer 1: Bespoke 2K Antique Gold Celestial Astrolabe Halo -->
+  <div class="astrolabe-halo-layer" aria-hidden="true">
+    <img id="astrolabeHalo" class="astrolabe-halo-img" src="assets/ui/astrolabe-halo.jpg" alt="" />
+  </div>
+
+  <!-- Layer 2: 60fps Seasonal Atmospheric Weather Particles -->
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+
+  <!-- Layer 3: Pure Scene & Living Poetry Museum Shell (3D Models tucked cleanly in Subpages) -->
+  <div class="museum-shell">
+    <!-- Top Ultra-Minimal Editorial Header -->
+    <header class="museum-header">
+      <div class="masthead">
+        <span class="masthead-mark" aria-hidden="true"></span>
+        <div class="masthead-text">
+          <h1>物候立体</h1>
+          <span>二十四节气数字特展</span>
+        </div>
+      </div>
+
+      <!-- Center Four-Season Calligraphy Ribbon -->
+      <nav class="season-ribbon" aria-label="四季快速直达">
+        <button type="button" class="season-link" data-season="spring">春生</button>
+        <button type="button" class="season-link" data-season="summer">夏长</button>
+        <button type="button" class="season-link" data-season="autumn">秋收</button>
+        <button type="button" class="season-link" data-season="winter">冬藏</button>
+      </nav>
+
+      <!-- Right Minimal Subpage Links & Gentle Controls -->
+      <div class="header-controls">
+        <button type="button" id="detailBtn" class="hairline-btn highlight" title="进入节气知识、诗词与微缩3D详情子页 (D)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+          <span class="btn-txt">详情</span>
+        </button>
+
+        <button type="button" id="miniatureBtn" class="hairline-btn" aria-label="微缩 Q 版 3D 场景" title="进入微缩 Q 版 3D 场景子馆 (3)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12 2L3 7l9 5 9-5-9-5z" />
+            <path d="M3 17l9 5 9-5" />
+            <path d="M3 12l9 5 9-5" />
+          </svg>
+          <span class="btn-txt">微缩3D</span>
+        </button>
+
+        <button type="button" id="wheelBtn" class="hairline-btn" title="黄道 3D 星盘 (W)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="12" r="9" />
+            <ellipse cx="12" cy="12" rx="9" ry="3.8" />
+            <circle cx="12" cy="12" r="1.8" fill="currentColor" />
+          </svg>
+          <span class="btn-txt">星盘</span>
+        </button>
+
+        <button type="button" id="galleryBtn" class="hairline-btn" title="24 节气全卷图鉴 (G)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+          </svg>
+          <span class="btn-txt">全卷</span>
+        </button>
+
+        <button type="button" id="studioBtn" class="hairline-btn" title="藏品工坊：下载2K原图 / 切换柔和特效 / 替换自定义图">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12 3l1.9 5.3L19 10.2l-5.1 1.9L12 17.5l-1.9-5.4L5 10.2l5.1-1.9L12 3z" />
+          </svg>
+          <span class="btn-txt">藏品</span>
+        </button>
+
+        <span class="header-divider" aria-hidden="true"></span>
+
+        <button type="button" id="tourBtn" class="hairline-btn icon-btn" title="四时温和巡游 (Space)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <polygon points="7 5 19 12 7 19 7 5" />
+          </svg>
+        </button>
+
+        <button type="button" id="soundBtn" class="hairline-btn icon-btn" title="五声雅乐清音">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M11 5L6 9H3v6h3l5 4V5z" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+          </svg>
+        </button>
+
+        <button type="button" id="pureBtn" class="hairline-btn icon-btn" title="纯净无界赏析 (F)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <polyline points="15 3 21 3 21 9" />
+            <polyline points="9 21 3 21 3 15" />
+            <line x1="21" y1="3" x2="14" y2="10" />
+            <line x1="3" y1="21" x2="10" y2="14" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Exhibition Centerpiece: Pure 2K Scene Flanked by Monumental Term Title (Left) & Living Choreographed Poetry (Right) -->
+    <main id="editorialStage" class="editorial-stage">
+      <!-- Left Negative Space: Solar Term Calligraphy & Clean Entry into Subpages -->
+      <section class="editorial-left" aria-live="polite">
+        <div class="term-coordinate cinema-reveal">
+          <span class="coord-line" aria-hidden="true"></span>
+          <span id="coordText">第廿一节气 · 黄经 255° · 12月6日 – 12月8日</span>
+        </div>
+
+        <div class="calligraphy-lockup cinema-reveal">
+          <h2 id="verticalTitle" class="vertical-calligraphy">大雪</h2>
+          <div class="calligraphy-aside">
+            <span id="seasonSeal" class="vermilion-chop">仲冬</span>
+            <span class="aside-hairline" aria-hidden="true"></span>
+            <span id="verticalPinyin" class="vertical-pinyin">DÀ XUĚ</span>
+          </div>
+        </div>
+
+        <p id="sceneWhisper" class="scene-whisper cinema-reveal"></p>
+
+        <div class="left-cta-row cinema-reveal">
+          <button type="button" id="enterDetailCta" class="detail-cta-btn">
+            <span>节气详情 · 百科与诗词</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </button>
+          <button type="button" id="enterMini3dCta" class="sub-cta-link">微缩Q版3D ›</button>
+        </div>
+      </section>
+
+      <!-- Right Unified Vertical Calligraphy Poetry Stage (整体端庄竖排 · 列首依景错落) -->
+      <section id="poetrySceneLayer" class="v-poetry-stage" aria-live="polite" aria-label="节气竖排动态诗词">
+        <div class="poetry-float-controls">
+          <span id="poetryChoreoMeta" class="poetry-motion-tag">飞雪飘零 · 双峰寒江 · 竖排</span>
+          <button type="button" id="poetryModeToggleBtn" class="replay-poetry-btn" title="切换依景错落竖排与平齐古卷竖排 (P)">切至平齐</button>
+          <button type="button" id="replayPoetryBtn" class="replay-poetry-btn" title="重演诗随景动">重演</button>
+        </div>
+
+        <div id="poetryPhrasesHost" class="v-poetry-cols"></div>
+
+        <footer id="poetrySignatureBox" class="v-poetry-footer">
+          <span id="poetryChoreoTitle" class="poetry-foot-title">《江雪》</span>
+          <span id="poetryChoreoAuthor" class="poetry-foot-author">唐 · 柳宗元</span>
+          <span class="poetry-foot-seal" aria-hidden="true">诗韵</span>
+        </footer>
+      </section>
+    </main>
+
+    <!-- Bottom Floating 24-Term Cinematic Filmstrip Dock + Whisper Gentle FX Pills -->
+    <footer class="filmstrip-wrap">
+      <div class="dock-toolbar">
+        <div id="tourHairline" class="tour-hairline" aria-hidden="true">
+          <div id="tourHairlineFill" class="tour-hairline-fill"></div>
+        </div>
+        <div class="gentle-fx-strip" role="group" aria-label="柔和切镜模式">
+          <span class="gentle-fx-label">柔和切镜</span>
+          <button type="button" class="fx-chip active" data-fx="ink">柔墨</button>
+          <button type="button" class="fx-chip" data-fx="scroll">轻纱</button>
+          <button type="button" class="fx-chip" data-fx="vortex">云移</button>
+          <button type="button" class="fx-chip" data-fx="prism">玉雾</button>
+          <button type="button" class="fx-chip" data-fx="auto">随季</button>
+        </div>
+      </div>
+      <div id="filmstripDock" class="filmstrip-dock" role="tablist" aria-label="二十四节气光影胶片导航"></div>
+    </footer>
+  </div>
+
+  <!-- Subtle Far-Edge Prev/Next Chevrons -->
+  <button type="button" id="prevBtn" class="edge-nav-btn prev" aria-label="上一个节气" title="上一个节气 (←)">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6" />
+    </svg>
+  </button>
+  <button type="button" id="nextBtn" class="edge-nav-btn next" aria-label="下一个节气" title="下一个节气 (→)">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6" />
+    </svg>
+  </button>
+
+  <!-- Subtle Feedback Toast -->
+  <div id="museumToast" class="museum-toast" role="status" aria-live="polite"></div>
+
+  <!-- =========================================================================
+       SUBPAGE 1: 专属「微缩 Q 版 3D 景匣」子界面 (Hidden from Main Screen!)
+       ========================================================================= -->
+  <section id="miniatureModal" class="overlay-modal miniature-subpage" aria-hidden="true" role="dialog" aria-label="微缩 Q 版 3D 场景子馆">
+    <header class="modal-header">
+      <div class="modal-title">
+        <h3 id="miniModalTitle">微缩 Q 版景匣 · 大雪</h3>
+        <span>BLENDER 4.3 · 24 STYLIZED MINIATURE 3D SCENES</span>
+      </div>
+      <div class="mini-header-actions">
+        <div class="light-preset-group" role="group" aria-label="影棚布光切换">
+          <button type="button" class="hairline-btn light-preset-btn active" data-light="warm">暖阳柔棚</button>
+          <button type="button" class="hairline-btn light-preset-btn" data-light="moon">玉月清辉</button>
+          <button type="button" class="hairline-btn light-preset-btn" data-light="soft">博物白棚</button>
+        </div>
+        <button type="button" id="miniWireBtn" class="hairline-btn">线框</button>
+        <button type="button" id="miniResetBtn" class="hairline-btn">复位</button>
+        <a id="miniGlbDlBtn" class="hairline-btn highlight" download>下载 .glb</a>
+        <button type="button" id="miniCloseBtn" class="hairline-btn icon-btn" aria-label="返回主场景">✕</button>
+      </div>
+    </header>
+
+    <div class="mini-subpage-body">
+      <div class="mini-stage-wrap">
+        <div id="threeMiniModalHost" class="mini-3d-canvas"></div>
+        <div class="mini-stage-caption">
+          <strong id="miniSceneName">大雪 · 寒江雪峰微缩景</strong>
+          <span id="miniSceneDesc">拖拽 360° 旋转 · 滚轮缩放 · 圆润陶瓷浮台微缩 Q 版场景</span>
+        </div>
+      </div>
+
+      <aside class="mini-selector-rail" aria-label="24 套微缩 Q 版 3D 场景切换">
+        <div class="mini-rail-head">全部 24 套微缩 Q 版场景</div>
+        <div id="miniTermList" class="mini-term-list"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SUBPAGE 2: 全屏可滚动「二十四节气知识与诗词详情页」(含 3D 微缩场景联展)
+       ========================================================================= -->
+  <section id="detailPage" class="detail-page" aria-hidden="true" role="dialog" aria-label="节气知识与诗词详情页">
+    <header class="detail-topbar">
+      <button type="button" id="detailBackBtn" class="hairline-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+        <span>返回主场景</span>
+      </button>
+
+      <div id="detailTopCrumb" class="detail-crumb">第廿一节气 · 大雪 · 太阳黄经 255°</div>
+
+      <div class="detail-top-nav">
+        <button type="button" id="detailPrevBtn" class="hairline-btn">‹ 上一节气</button>
+        <button type="button" id="detailNextBtn" class="hairline-btn">下一节气 ›</button>
+      </div>
+    </header>
+
+    <div id="detailScroll" class="detail-scroll">
+      <div class="detail-container">
+        <div class="detail-hero">
+          <div class="detail-3d-stage">
+            <div class="detail-stage-badge">
+              <span>微缩 Q 版 3D 场景 · BLENDER 4.3 实时渲染</span>
+              <div class="detail-stage-btns">
+                <button type="button" id="detailWireBtn" class="pod-mini-btn">线框</button>
+                <button type="button" id="detailReset3dBtn" class="pod-mini-btn">复位</button>
+              </div>
+            </div>
+            <div id="threeDetailCanvasHost" class="detail-3d-canvas"></div>
+            <div id="detailModelCaption" class="detail-3d-foot">拖拽 360° 旋转微缩 Q 版场景 · 滚轮缩放细节</div>
+          </div>
+
+          <div class="detail-intro">
+            <div class="detail-intro-head">
+              <div>
+                <div id="detailMetaLine" class="detail-eyebrow">冬藏 · 仲冬 · 12月6日 – 12月8日</div>
+                <h2 id="detailTitle" class="detail-title">大雪</h2>
+                <div id="detailSubTitle" class="detail-subtitle">DÀ XUĚ · Major Snow</div>
+              </div>
+              <span id="detailSeal" class="vermilion-chop">廿一</span>
+            </div>
+
+            <div class="detail-hd-card">
+              <img id="detailHdImg" src="" alt="" />
+              <div class="detail-hd-bar">
+                <span id="detailMaterials">2K 超清 2560×1440</span>
+                <a id="detailDownloadBtn" class="detail-dl-link" download>保存 2K 原图</a>
+              </div>
+            </div>
+
+            <p id="detailOverview" class="detail-overview"></p>
+
+            <div class="detail-astronomy-box">
+              <span class="detail-box-label">天文历法坐标</span>
+              <p id="detailAstronomy"></p>
+            </div>
+          </div>
+        </div>
+
+        <section class="detail-section">
+          <div class="detail-section-head">
+            <h3>物候三候</h3>
+            <span>THREE PENTADS · 五日一候</span>
+          </div>
+          <div id="detailPentadsGrid" class="detail-pentads-grid"></div>
+        </section>
+
+        <section class="detail-section">
+          <div class="detail-section-head">
+            <h3>民俗 · 养生 · 农谚</h3>
+            <span>CULTURAL HERITAGE &amp; SEASONAL LIVING</span>
+          </div>
+          <div class="detail-knowledge-grid">
+            <div class="knowledge-panel">
+              <h4>传统民俗与非遗</h4>
+              <div id="detailCustomsList" class="customs-list"></div>
+            </div>
+            <div class="knowledge-side-col">
+              <div class="knowledge-panel">
+                <h4>四时养生与时令食俗</h4>
+                <p id="detailWellness" class="wellness-text"></p>
+              </div>
+              <div class="knowledge-panel">
+                <h4>民间节气农谚</h4>
+                <ul id="detailProverbs" class="proverbs-list"></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="detail-section">
+          <div class="detail-section-head">
+            <h3>历代节气诗词赏析</h3>
+            <span>CLASSICAL POETRY ANTHOLOGY</span>
+          </div>
+          <div id="detailPoemsGrid" class="detail-poems-grid"></div>
+        </section>
+
+        <nav class="detail-foot-nav" aria-label="翻阅相邻节气详情">
+          <button type="button" id="footPrevCard" class="foot-nav-card">
+            <img id="footPrevImg" src="" alt="" />
+            <div>
+              <span>上一节气</span>
+              <strong id="footPrevName">小雪</strong>
+            </div>
+          </button>
+          <button type="button" id="footNextCard" class="foot-nav-card next">
+            <div>
+              <span>下一节气</span>
+              <strong id="footNextName">冬至</strong>
+            </div>
+            <img id="footNextImg" src="" alt="" />
+          </button>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal: 24-Term Museum Panoramic Gallery -->
+  <div id="galleryModal" class="overlay-modal" aria-hidden="true" role="dialog" aria-label="二十四节气全卷图鉴">
+    <div class="modal-header">
+      <div class="modal-title">
+        <h3>二十四节气 · 全卷图鉴</h3>
+        <span>24 × 2K HD SCENES &amp; Q-MINIATURE 3D</span>
+      </div>
+      <div class="gallery-filters">
+        <button type="button" class="hairline-btn gallery-filter-btn active" data-filter="all">全卷 (24)</button>
+        <button type="button" class="hairline-btn gallery-filter-btn" data-filter="spring">春生</button>
+        <button type="button" class="hairline-btn gallery-filter-btn" data-filter="summer">夏长</button>
+        <button type="button" class="hairline-btn gallery-filter-btn" data-filter="autumn">秋收</button>
+        <button type="button" class="hairline-btn gallery-filter-btn" data-filter="winter">冬藏</button>
+        <button type="button" id="galleryCloseBtn" class="hairline-btn icon-btn" aria-label="关闭全卷">✕</button>
+      </div>
+    </div>
+    <div class="gallery-scroll">
+      <div id="galleryGrid" class="gallery-grid"></div>
+    </div>
+  </div>
+
+  <!-- Modal: 3D Celestial Armillary Wheel -->
+  <div id="wheelModal" class="overlay-modal" aria-hidden="true" role="dialog" aria-label="黄道二十四星盘">
+    <div class="modal-header">
+      <div class="modal-title">
+        <h3>黄道二十四星盘</h3>
+        <span>CELESTIAL ECLIPTIC ORBIT · 360°</span>
+      </div>
+      <button type="button" id="wheelCloseBtn" class="hairline-btn icon-btn" aria-label="关闭星盘">✕</button>
+    </div>
+    <div class="wheel-stage">
+      <img class="wheel-bg-halo" src="assets/ui/astrolabe-halo.jpg" alt="" aria-hidden="true" />
+      <canvas id="wheelCanvas"></canvas>
+      <div class="wheel-center-card">
+        <img id="wheelPreviewImg" src="" alt="" />
+        <div class="wheel-card-meta">
+          <h4 id="wheelPreviewName">大雪</h4>
+          <p id="wheelPreviewSub">太阳黄经 255°</p>
+        </div>
+      </div>
+      <div class="wheel-hint">拖拽旋转星盘 · ←/→ 切换 · 点击或回车直达展台</div>
+    </div>
+  </div>
+
+  <!-- Slide-in Artwork Studio Drawer -->
+  <aside id="studioDrawer" class="studio-drawer" aria-hidden="true" aria-label="藏品与生成图工坊">
+    <div class="studio-head">
+      <h3 id="studioTitle">藏品工坊 · 大雪</h3>
+      <button type="button" id="studioCloseBtn" class="hairline-btn icon-btn" aria-label="关闭工坊">✕</button>
+    </div>
+
+    <div class="studio-preview">
+      <img id="studioPreviewImg" src="" alt="" />
+    </div>
+
+    <div class="studio-section">
+      <span class="studio-label">2K 高清原图与自定义生成图</span>
+      <div class="studio-btn-row">
+        <a id="studioDownloadLink" class="studio-action-btn primary" download>下载 2K 原图</a>
+        <label class="studio-action-btn" for="customImgInput">替换本地生成图</label>
+        <input id="customImgInput" type="file" accept="image/*" hidden />
+      </div>
+      <a id="studioGlbDownloadLink" class="studio-action-btn" download>下载微缩 Q 版 3D 模型 (.glb)</a>
+    </div>
+
+    <div class="studio-section">
+      <span class="studio-label">本节气 AI 3D 立体出图提示词</span>
+      <div id="studioPromptText" class="prompt-box"></div>
+      <button type="button" id="copyPromptBtn" class="studio-action-btn">一键复制提示词</button>
+    </div>
+
+    <div class="studio-section">
+      <span class="studio-label">舞台立体光影微调</span>
+      <label class="slider-control">
+        <span>3D 视差景深</span>
+        <input id="parallaxRange" type="range" min="0" max="200" value="100" />
+      </label>
+      <label class="slider-control">
+        <span>鎏金星环光晕</span>
+        <input id="haloRange" type="range" min="0" max="50" value="15" />
+      </label>
+    </div>
+  </aside>
+
+  <script src="js/solar-terms-data.js"></script>
+  <script src="js/solar-terms-encyclopedia.js"></script>
+  <script src="js/webgl-stage.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/poetry-choreo.js"></script>
+  <script src="js/celestial-wheel.js"></script>
+  <script type="module" src="js/three-viewer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

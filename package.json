@@ -1,0 +1,18 @@
+{
+  "name": "solar-terms-3d",
+  "version": "1.0.0",
+  "description": "物候立体 · 二十四节气 3D 沉浸数字特展（24幅2K立体原画 + 24套Blender微缩Q版3D场景 + 错落逐字诗词与全站典籍）",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "ppt": "node scripts/build_presentation.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "pptxgenjs": "^4.0.1",
+    "three": "^0.187.0"
+  }
+}

@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+
+# Blender backup files
+*.blend1
+*.blend2
+
+# Temporary PPT visual QA exports
+presentation/preview/
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
