@@ -1,6 +1,6 @@
 ﻿param(
-  [string]$PptxPath = "C:\Users\ASUS\.gemini\antigravity\scratch\solar-terms-3d\presentation\物候立体_二十四节气3D沉浸数字特展_项目汇报.pptx",
-  [string]$OutDir = "C:\Users\ASUS\.gemini\antigravity\scratch\solar-terms-3d\presentation\preview",
+  [string]$PptxPath = "E:\哈基米\solar-terms-3d\presentation\物候立体_二十四节气3D沉浸数字特展_项目汇报.pptx",
+  [string]$OutDir = "E:\哈基米\solar-terms-3d\presentation\preview",
   [int]$Width = 1600,
   [int]$Height = 900
 )

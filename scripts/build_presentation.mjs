@@ -62,7 +62,7 @@ const SEASON_HEX = {
   winter: C.winter,
 };
 
-const TOTAL_SLIDES = 12;
+const TOTAL_SLIDES = 13;
 
 const pptx = new PptxGenJS();
 pptx.layout = 'LAYOUT_WIDE'; // 13.333" x 7.5"
@@ -1723,16 +1723,362 @@ function addKpiCard(slide, { x, y, w, h, value, unit, label, sub, accent = C.gol
 }
 
 // =========================================================================
-// SLIDE 12 — 项目交付总览与未来演进 · 致谢
+// SLIDE 12 — 项目开源托管与 GitHub 上云交付
+// =========================================================================
+{
+  const s = pptx.addSlide();
+  applyBackdrop(s, 'bg-content-dark.jpg');
+  addMuseumChrome(s, {
+    idx: 12,
+    chapterEn: 'OPEN SOURCE & GITHUB HOSTING',
+    titleCn: '项目已正式开源上传至 GitHub',
+    rightTag: 'Public 公开仓库 · 全量源码与资产同步上云',
+  });
+
+  const REPO_URL = 'https://github.com/lqt2006/solar-terms-3d';
+
+  // ---- Left Column (x = 0.65", w = 6.95") ----
+  // 1. Hero GitHub Identity Card (y = 1.38 .. 3.04)
+  s.addShape(pptx.ShapeType.rect, {
+    x: 0.65,
+    y: 1.38,
+    w: 6.95,
+    h: 1.66,
+    fill: { color: C.panel, transparency: 10 },
+    line: { color: C.goldLine, width: 0.85 },
+  });
+  s.addShape(pptx.ShapeType.rect, {
+    x: 0.65,
+    y: 1.54,
+    w: 0.055,
+    h: 1.34,
+    fill: { color: C.gold },
+    line: { type: 'none' },
+  });
+
+  // Public status badge (top-right inside identity card)
+  s.addShape(pptx.ShapeType.rect, {
+    x: 5.74,
+    y: 1.56,
+    w: 1.66,
+    h: 0.30,
+    fill: { color: '12281F' },
+    line: { color: C.spring, width: 0.7 },
+  });
+  s.addText('●  PUBLIC · 公开托管', {
+    x: 5.74,
+    y: 1.56,
+    w: 1.66,
+    h: 0.30,
+    fontFace: F.sans,
+    fontSize: 8.4,
+    bold: true,
+    color: C.spring,
+    align: 'center',
+    valign: 'middle',
+    margin: 0,
+  });
+
+  // Repo owner / name
+  s.addText('lqt2006 / solar-terms-3d', {
+    x: 0.90,
+    y: 1.50,
+    w: 4.70,
+    h: 0.42,
+    fontFace: F.latin,
+    fontSize: 19.5,
+    bold: true,
+    color: C.ivory,
+    margin: 0,
+    valign: 'middle',
+  });
+
+  // Clickable GitHub URL
+  s.addText(
+    [
+      {
+        text: REPO_URL,
+        options: {
+          fontFace: F.latin,
+          fontSize: 11.5,
+          color: C.gold,
+          underline: { style: 'sng', color: C.gold },
+          hyperlink: { url: REPO_URL, tooltip: '点击打开 GitHub 仓库主页' },
+        },
+      },
+    ],
+    {
+      x: 0.90,
+      y: 1.98,
+      w: 6.45,
+      h: 0.32,
+      margin: 0,
+      valign: 'middle',
+    }
+  );
+
+  // Repo short summary
+  s.addText(
+    '已将完整展厅代码、24 幅 2K 原画、24 套 Blender 微缩 3D 模型及本套汇报 PPT 全部同步至 GitHub 公开仓库，支持随时在线查阅、复现与分享。',
+    {
+      x: 0.90,
+      y: 2.34,
+      w: 6.48,
+      h: 0.58,
+      fontFace: F.sans,
+      fontSize: 9.2,
+      color: C.body,
+      lineSpacingMultiple: 1.35,
+      margin: 0,
+      valign: 'top',
+    }
+  );
+
+  // 2. 4 Compact Repo Stats Row (y = 3.20 .. 4.16)
+  const ghStats = [
+    { v: 'main', l: '默认主分支', c: C.gold },
+    { v: '134+', l: '全量托管文件', c: C.spring },
+    { v: 'Public', l: '全球开源访问', c: C.autumn },
+    { v: 'README', l: '含完整图文文档', c: C.winterText },
+  ];
+  const sw = 1.63;
+  const sgap = 0.143;
+  ghStats.forEach((st, i) => {
+    const sx = 0.65 + i * (sw + sgap);
+    s.addShape(pptx.ShapeType.rect, {
+      x: sx,
+      y: 3.20,
+      w: sw,
+      h: 0.96,
+      fill: { color: C.panel, transparency: 14 },
+      line: { color: C.goldLineSoft, width: 0.7 },
+    });
+    s.addShape(pptx.ShapeType.rect, {
+      x: sx,
+      y: 3.20,
+      w: sw,
+      h: 0.035,
+      fill: { color: st.c },
+      line: { type: 'none' },
+    });
+    s.addText(st.v, {
+      x: sx + 0.08,
+      y: 3.32,
+      w: sw - 0.16,
+      h: 0.40,
+      fontFace: F.latin,
+      fontSize: 15.5,
+      bold: true,
+      color: st.c,
+      align: 'center',
+      valign: 'middle',
+      margin: 0,
+    });
+    s.addText(st.l, {
+      x: sx + 0.08,
+      y: 3.76,
+      w: sw - 0.16,
+      h: 0.28,
+      fontFace: F.sans,
+      fontSize: 8.6,
+      color: C.body,
+      align: 'center',
+      valign: 'middle',
+      margin: 0,
+    });
+  });
+
+  // 3. Dark Code Terminal Card: Quick Start (y = 4.34 .. 6.84)
+  s.addShape(pptx.ShapeType.rect, {
+    x: 0.65,
+    y: 4.34,
+    w: 6.95,
+    h: 2.50,
+    fill: { color: C.panelDeep },
+    line: { color: C.goldLine, width: 0.8 },
+  });
+  // Terminal title bar
+  s.addShape(pptx.ShapeType.rect, {
+    x: 0.65,
+    y: 4.34,
+    w: 6.95,
+    h: 0.36,
+    fill: { color: '131C30' },
+    line: { color: C.goldLineSoft, width: 0.5 },
+  });
+  [C.vermilionText, C.gold, C.spring].forEach((dotCol, dIdx) => {
+    s.addShape(pptx.ShapeType.ellipse, {
+      x: 0.84 + dIdx * 0.18,
+      y: 4.46,
+      w: 0.10,
+      h: 0.10,
+      fill: { color: dotCol },
+      line: { type: 'none' },
+    });
+  });
+  s.addText('QUICK START  ·  两步克隆与本地一键运行', {
+    x: 1.48,
+    y: 4.34,
+    w: 5.80,
+    h: 0.36,
+    fontFace: F.sans,
+    fontSize: 8.8,
+    bold: true,
+    color: C.gold,
+    valign: 'middle',
+    margin: 0,
+  });
+
+  s.addText(
+    [
+      { text: '# 1. 从 GitHub 克隆完整项目仓库', options: { color: C.muted, breakLine: true, paraSpaceAfter: 2 } },
+      { text: 'git clone https://github.com/lqt2006/solar-terms-3d.git', options: { color: C.gold, bold: true, breakLine: true, paraSpaceAfter: 8 } },
+      { text: '# 2. 安装运行依赖并启动零构建展厅（npm run ppt 可重建汇报）', options: { color: C.muted, breakLine: true, paraSpaceAfter: 2 } },
+      { text: 'cd solar-terms-3d && npm install && npm start', options: { color: C.ivory, bold: true, breakLine: true, paraSpaceAfter: 8 } },
+      { text: '# 3. 浏览器访问本地展厅地址，全离线 60fps 沉浸赏析', options: { color: C.muted, breakLine: true, paraSpaceAfter: 2 } },
+      { text: 'http://127.0.0.1:4173', options: { color: C.spring, bold: true } },
+    ],
+    {
+      x: 0.90,
+      y: 4.84,
+      w: 6.48,
+      h: 1.88,
+      fontFace: 'Consolas',
+      fontSize: 9.6,
+      lineSpacingMultiple: 1.28,
+      margin: 0,
+      valign: 'top',
+    }
+  );
+
+  // ---- Right Column (x = 7.86", w = 4.82") ----
+  // 1. Top Card: Scannable GitHub QR Code (y = 1.38 .. 4.16)
+  s.addShape(pptx.ShapeType.rect, {
+    x: 7.86,
+    y: 1.38,
+    w: 4.82,
+    h: 2.78,
+    fill: { color: C.panel, transparency: 10 },
+    line: { color: C.goldLine, width: 0.85 },
+  });
+
+  // Framed 1:1 Scannable QR Code (2.22" x 2.22")
+  addFramedImage(s, {
+    imgPath: P_CARD('github-qr.png'),
+    x: 8.12,
+    y: 1.66,
+    w: 2.22,
+    h: 2.22,
+    borderColor: C.gold,
+  });
+
+  s.addText('扫码直达仓库', {
+    x: 10.54,
+    y: 1.66,
+    w: 1.98,
+    h: 0.38,
+    fontFace: F.serif,
+    fontSize: 15,
+    bold: true,
+    color: C.gold,
+    margin: 0,
+    valign: 'middle',
+  });
+  s.addText(
+    '手机相机或微信扫码，即可直达本项目 GitHub 主页，随时浏览全部代码、2K 原画、微缩 3D 模型与汇报文稿。',
+    {
+      x: 10.54,
+      y: 2.10,
+      w: 1.98,
+      h: 1.36,
+      fontFace: F.sans,
+      fontSize: 9.0,
+      color: C.body,
+      lineSpacingMultiple: 1.42,
+      margin: 0,
+      valign: 'top',
+    }
+  );
+  s.addShape(pptx.ShapeType.rect, {
+    x: 10.54,
+    y: 3.58,
+    w: 1.92,
+    h: 0.30,
+    fill: { color: C.panelDeep },
+    line: { color: C.goldLineSoft, width: 0.65 },
+  });
+  s.addText('lqt2006/solar-terms-3d', {
+    x: 10.54,
+    y: 3.58,
+    w: 1.92,
+    h: 0.30,
+    fontFace: F.latin,
+    fontSize: 8.0,
+    color: C.goldDim,
+    align: 'center',
+    valign: 'middle',
+    margin: 0,
+  });
+
+  // 2. Bottom Card: Uploaded Assets Verification Checklist (y = 4.34 .. 6.84)
+  s.addShape(pptx.ShapeType.rect, {
+    x: 7.86,
+    y: 4.34,
+    w: 4.82,
+    h: 2.50,
+    fill: { color: C.panel, transparency: 12 },
+    line: { color: C.goldLineSoft, width: 0.75 },
+  });
+  s.addText('GitHub 上云同步资产清单', {
+    x: 8.08,
+    y: 4.48,
+    w: 4.40,
+    h: 0.34,
+    fontFace: F.serif,
+    fontSize: 13.2,
+    bold: true,
+    color: C.gold,
+    margin: 0,
+    valign: 'middle',
+  });
+  s.addText(
+    [
+      { text: '✓  ', options: { bold: true, color: C.spring } },
+      { text: '全栈零构建源码（HTML / CSS / JS / server.mjs）', options: { color: C.body, breakLine: true, paraSpaceAfter: 6 } },
+      { text: '✓  ', options: { bold: true, color: C.spring } },
+      { text: '24 幅 2K 立体原画、缩略图与定制 2K 东方纹样', options: { color: C.body, breakLine: true, paraSpaceAfter: 6 } },
+      { text: '✓  ', options: { bold: true, color: C.spring } },
+      { text: '24 套微缩 Q 版 .glb、.blend 总工程与棚拍图', options: { color: C.body, breakLine: true, paraSpaceAfter: 6 } },
+      { text: '✓  ', options: { bold: true, color: C.spring } },
+      { text: '图文 README.md 与规范 .gitignore（零冗余缓存）', options: { color: C.body, breakLine: true, paraSpaceAfter: 6 } },
+      { text: '✓  ', options: { bold: true, color: C.spring } },
+      { text: '本套 13 页汇报 PPTX 及自动化生成脚本同步入库', options: { color: C.ivory, bold: true } },
+    ],
+    {
+      x: 8.08,
+      y: 4.90,
+      w: 4.44,
+      h: 1.82,
+      fontFace: F.sans,
+      fontSize: 8.8,
+      lineSpacingMultiple: 1.24,
+      margin: 0,
+      valign: 'top',
+    }
+  );
+}
+
+// =========================================================================
+// SLIDE 13 — 项目交付总览与未来演进 · 致谢
 // =========================================================================
 {
   const s = pptx.addSlide();
   applyBackdrop(s, 'bg-closing.jpg');
   addMuseumChrome(s, {
-    idx: 12,
+    idx: 13,
     chapterEn: 'DELIVERABLES & ROADMAP',
     titleCn: '项目完整交付清单与未来演进展望',
-    rightTag: '四时流转 · 圆满交付',
+    rightTag: '四时流转 · 已同步开源至 GitHub',
   });
 
   // Top 4 executive KPI cards (consistent numeral+unit styling & high opacity over astrolabe backdrop)
@@ -1791,16 +2137,25 @@ function addKpiCard(slide, { x, y, w, h, value, unit, label, sub, accent = C.gol
       { text: '• 棚拍渲染与脚本：', options: { bold: true, color: C.ivory } },
       { text: '24sheet / 4hero_closeup.png、build_qmini_scenes.py', options: { color: C.body, breakLine: true, paraSpaceAfter: 7 } },
       { text: '• 项目成果汇报：', options: { bold: true, color: C.ivory } },
-      { text: 'presentation/物候立体_二十四节气3D沉浸数字特展_项目汇报.pptx', options: { color: C.gold } },
+      { text: 'presentation/物候立体_二十四节气3D沉浸数字特展_项目汇报.pptx', options: { color: C.gold, breakLine: true, paraSpaceAfter: 6 } },
+      { text: '• GitHub 仓库：', options: { bold: true, color: C.ivory } },
+      {
+        text: 'https://github.com/lqt2006/solar-terms-3d (Public)',
+        options: {
+          color: C.spring,
+          underline: { style: 'sng', color: C.spring },
+          hyperlink: { url: 'https://github.com/lqt2006/solar-terms-3d' },
+        },
+      },
     ],
     {
       x: 0.88,
-      y: 3.24,
+      y: 3.22,
       w: 5.42,
-      h: 2.04,
+      h: 2.08,
       fontFace: F.sans,
-      fontSize: 8.8,
-      lineSpacingMultiple: 1.25,
+      fontSize: 8.6,
+      lineSpacingMultiple: 1.20,
       margin: 0,
       valign: 'top',
     }
